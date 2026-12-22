@@ -1,10 +1,309 @@
-<h1>Reclips Minecraft Mods</h1>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090b10">
+    <title>Reclips Minecraft Mods</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #090b10;
+        color: #f4f6fb;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
 
-<div style="display: flex; align-items: center; gap: 8px;">
-  <h2>Minecraft Speedrunner vs Taskamster</h2>
-  <img src="./icons/loader_paper.png" height="23" alt="">
-  <img src="./icons/version_26_2.png" height="23" alt="">
-</div>
-<button><a href="https://modrinth.com/plugin/taskmaster">Modrinth (under review)</a></button>
-<button><a href="https://www.curseforge.com/minecraft/bukkit-plugins/minecraft-speedrunner-vs-taskmaster">curseforge</a></button>
-<button><a href="https://github.com/Reclips0/taskmaster">github (source code)</a></button>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:rgb(17, 8, 20)
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 76px 0 88px;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: #8e9bb2;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin-bottom: 40;
+        margin-top: 0;
+        font-size: clamp(2.2rem, 5vw, 3.6rem);
+        letter-spacing: -0.055em;
+        line-height: 1.05;
+      }
+
+      .intro {
+        max-width: 600px;
+        margin: 16px 0 38px;
+        color: #a4adbd;
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      .mod-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .mod-card {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        min-height: 320px;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 24px;
+        border: 1px solid rgba(83, 0, 110, .2);
+        border-radius: 12px;
+        background: rgba(83, 0, 110, .2);
+        box-shadow: 0 18px 55px rgba(83, 0, 110, .05);
+      }
+
+      .mod-card::after {
+        transition: background 180ms ease;
+      }
+
+      .mod-card:hover::after {
+        background: linear-gradient(145deg, rgba(20, 24, 33, 0.58), rgba(16, 20, 28, 0.9));
+      }
+
+      .mod-card::before {
+        position: absolute;
+        z-index: -2;
+        inset: -18px;
+        background: url("./icons/loader_paper.png") center / cover no-repeat;
+        content: "";
+        filter: blur(13px) brightness(0.18) saturate(0.65);
+        opacity: 0.65;
+        transform: scale(1.12);
+      }
+
+      .mod-card::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(145deg, rgba(10, 13, 19, 0.68), rgba(10, 13, 19, 0.96));
+        content: "";
+      }
+
+      .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .mod-icon {
+        display: block;
+        width: 68px;
+        height: 68px;
+        flex: 0 0 68px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.36);
+        object-fit: cover;
+        image-rendering: pixelated;
+      }
+
+      .mod-title {
+        margin: 0;
+        font-size: 1.13rem;
+        letter-spacing: -0.02em;
+        line-height: 1.4;
+      }
+
+      .mod-description {
+        margin: 22px 0 18px;
+        color: #b6bfce;
+        font-size: 0.93rem;
+        line-height: 1.65;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+
+      .tag {
+        padding: 6px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #c9d1de;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .tag-plugin {
+        border-color: rgba(239, 68, 68, 0.38);
+        background: rgba(239, 68, 68, 0.16);
+        color: #ff9a9a;
+      }
+
+      .tag-mod {
+        border-color: rgba(34, 197, 94, 0.38);
+        background: rgba(34, 197, 94, 0.16);
+        color: #8ce9ad;
+      }
+
+      .tag-other {
+        border-color: rgba(59, 130, 246, 0.4);
+        background: rgba(59, 130, 246, 0.17);
+        color: #9dc4ff;
+      }
+
+      .platform-links {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-top: auto;
+      }
+
+      .platform-button {
+        display: inline-flex;
+        min-height: 40px;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        padding: 0 14px;
+        border: 1px solid currentColor;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+      }
+
+      .platform-button:hover {
+        transform: translateY(-1px);
+      }
+
+      .platform-button:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+
+      .modrinth {
+        border-color: rgba(0, 175, 92, 0.5);
+        background: rgba(0, 175, 92, 0.16);
+      }
+
+      .modrinth:hover {
+        background: rgba(0, 175, 92, 0.38);
+      }
+
+      .curseforge {
+        border-color: rgba(235, 98, 43, 0.5);
+        background: rgba(235, 98, 43, 0.16);
+      }
+
+      .curseforge:hover {
+        background: rgba(235, 98, 43, 0.38);
+      }
+
+      .github {
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .github:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      @media (max-width: 900px) {
+        .mod-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 620px) {
+        .page {
+          width: min(100% - 32px, 440px);
+          padding: 52px 0 64px;
+        }
+
+        .mod-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .mod-card {
+          min-height: 300px;
+          padding: 21px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Minecraft Mods</h1>
+      </header>
+
+      <section class="mod-grid" aria-label="Minecraft mods">
+        <article class="mod-card">
+          <div class="card-heading">
+            <img class="mod-icon" src="./icons/taskmaster.png" alt="taskmaster icon">
+            <h2 class="mod-title">Minecraft Speedrunner vs Taskmaster</h2>
+          </div>
+          <p class="mod-description">Minecraft challenge where speedrunner tries to beat minecraft while being inconvenienced by tasks.</p>
+          <div class="tags" aria-label="Compatibility">
+            <span class="tag tag-plugin">Plugin</span>
+            <span class="tag">Paper</span>
+            <span class="tag">26.2</span>
+            <span class="tag">Updated 11/21/26</span>
+          </div>
+          <nav class="platform-links" aria-label="Download and project links">
+            <a class="platform-button modrinth" href="https://modrinth.com/plugin/taskmaster">Modrinth</a>
+            <a class="platform-button curseforge" href="https://www.curseforge.com/minecraft/bukkit-plugins/minecraft-speedrunner-vs-taskmaster">CurseForge</a>
+          </nav>
+        </article>
+
+        <article class="mod-card">
+          <div class="card-heading">
+            <img class="mod-icon" src="./icons/FunnyMod.png" alt="funnymod icon">
+            <h2 class="mod-title">FunnyMod</h2>
+          </div>
+          <p class="mod-description">Mod I'm using to learn | nothing about this mod is good or coherent</p>
+          <div class="tags" aria-label="Compatibility">
+            <span class="tag tag-mod">Mod</span>
+            <span class="tag">Fabric</span>
+            <span class="tag">26.4.1</span>
+            <span class="tag">Updated 12/22/26</span>
+          </div>
+          <nav class="platform-links" aria-label="Download and project links">
+            <a class="platform-button github" href="./downloads/funnymod-1.0.0.jar">Download (direct)</a>
+          </nav>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
